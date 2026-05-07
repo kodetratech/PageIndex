@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pageindex"
+version = "0.1.0+kodetra.1"
+description = "Kodetra fork of VectifyAI/PageIndex — hierarchical document indexer (uses raw openai SDK, not litellm)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Kodetra Technologies" }]
+dependencies = [
+    "openai>=2.0",
+    "tiktoken",
+    "PyPDF2",
+    "pymupdf",
+    "python-dotenv",
+    "pyyaml",
+]
+
+[tool.setuptools.packages.find]
+include = ["pageindex*"]
+
+[tool.setuptools.package-data]
+pageindex = ["config.yaml"]
